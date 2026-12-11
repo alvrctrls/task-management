@@ -30,8 +30,8 @@ def add_task(title, description, due_date):
 
 # Implement mark_task_as_complete function
 def mark_task_as_complete(index, tasks=tasks):
-    if 0 <= index < len(tasks):
-        tasks[index]["completed"] = True
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["completed"] = True
         print("Task marked as complete!")
     else:
         print("Invalid task index.")
@@ -43,7 +43,7 @@ def view_pending_tasks(tasks=tasks):
     for i in range(len(tasks)):
         if not tasks[i]["completed"]:
             print(
-                f"{i}. {tasks[i]['title']} - {tasks[i]['description']} (Due: {tasks[i]['due_date']})"
+                f"{i + 1}. {tasks[i]['title']} - {tasks[i]['description']} (Due: {tasks[i]['due_date']})"
             )
             has_pending = True
 
